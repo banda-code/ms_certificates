@@ -10,12 +10,8 @@ def main():
     BASE_DIR = Path(__file__).resolve().parent
     load_dotenv(BASE_DIR / '.env')
     env_path = BASE_DIR / '.env'
-    print(f"📁 Buscando .env en: {env_path}")
-    print(f"✅ Existe: {env_path.exists()}")
     result = load_dotenv(env_path, override=True)  # ← agrega override=True
-    print(f"📧 Cargado: {result}")
-    print(f"📧 EMAIL: {os.environ.get('EMAIL_HOST_USER')}")
-    print(f"📧 PASSWORD: {os.environ.get('EMAIL_HOST_PASSWORD')}")
+
 
     os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'ms_certificates.settings')
     try:

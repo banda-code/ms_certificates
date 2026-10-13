@@ -6,9 +6,22 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
-SECRET_KEY   = os.getenv('SECRET_KEY')
-DEBUG        = os.getenv('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '*').split(',')
+SECRET_KEY = os.getenv('SECRET_KEY')
+
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', 'localhost').split(',')
+    if host.strip()
+]
+
+# ── URLs públicas del sistema ─────────────────────────────────────────
+PUBLIC_HOST = os.getenv('PUBLIC_HOST', 'localhost')
+PUBLIC_BASE_URL = os.getenv('PUBLIC_BASE_URL', 'http://localhost:5173')
+
+FRONTEND_URL = os.getenv('FRONTEND_URL', PUBLIC_BASE_URL)
+BACKEND_PUBLIC_URL = os.getenv('BACKEND_PUBLIC_URL', PUBLIC_BASE_URL)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -129,10 +142,10 @@ SPECTACULAR_SETTINGS = {
     },
 }
 
-CORS_ALLOWED_ORIGINS = os.environ.get(
-    'CORS_ALLOWED_ORIGINS',
-    'http://localhost:5173'
-).split(',')
+CORS_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv('CORS_ALLOWED_ORIGINS', FRONTEND_URL).split(',')
+    if origin.strip()
+]
 
 STATIC_ROOT = os.environ.get('STATIC_ROOT', '/app/staticfiles')
-ALLOWED_HOSTS = ['*']
